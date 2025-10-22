@@ -11,11 +11,12 @@ pygame.display.set_caption("Mi Primer Juego")
 
 #Colores
 WHITE = (255, 255, 255)
-BLUE = (0, 0, 255)
 
-#Jugador (círculo simple)
-player_pos = [WIDTH // 2, HEIGHT // 2]
-player_radius = 20
+#Cargar imagen del jugador
+player_image = pygame.image.load('personaje.png')  # Asegúrate de tener esta imagen
+player_image = pygame.transform.scale(player_image, (40, 40))  # Ajusta el tamaño según necesites
+player_rect = player_image.get_rect()
+player_rect.center = [WIDTH // 2, HEIGHT // 2]
 player_speed = 5
 
 #Reloj para controlar FPS
@@ -34,18 +35,18 @@ while running:
     keys = pygame.key.get_pressed()
     
     #Movimiento del jugador
-    if keys[pygame.K_LEFT] and player_pos[0] > player_radius:
-        player_pos[0] -= player_speed
-    if keys[pygame.K_RIGHT] and player_pos[0] < WIDTH - player_radius:
-        player_pos[0] += player_speed
-    if keys[pygame.K_UP] and player_pos[1] > player_radius:
-        player_pos[1] -= player_speed
-    if keys[pygame.K_DOWN] and player_pos[1] < HEIGHT - player_radius:
-        player_pos[1] += player_speed
+    if keys[pygame.K_LEFT] and player_rect.left > 0:
+        player_rect.x -= player_speed
+    if keys[pygame.K_RIGHT] and player_rect.right < WIDTH:
+        player_rect.x += player_speed
+    if keys[pygame.K_UP] and player_rect.top > 0:
+        player_rect.y -= player_speed
+    if keys[pygame.K_DOWN] and player_rect.bottom < HEIGHT:
+        player_rect.y += player_speed
     
     #Dibujar
-    screen.fill(WHITE)  #Limpiar pantalla
-    pygame.draw.circle(screen, BLUE, player_pos, player_radius)  #Dibujr jugador
+    screen.fill(WHITE)  # Limpiar pantalla
+    screen.blit(player_image, player_rect)  # Dibujar jugador
     
     #Actualizar pantalla
     pygame.display.flip()
